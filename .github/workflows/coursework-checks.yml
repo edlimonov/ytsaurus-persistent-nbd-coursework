@@ -1,0 +1,20 @@
+name: Coursework checks (not YTsaurus CI/CD)
+
+on:
+  pull_request:
+  push:
+
+jobs:
+  local-checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Validate documentation links and schema syntax
+        run: python3 scripts/check_coursework.py
+      - name: Test smoke scenario construction
+        run: python3 -m unittest discover -s tests -v
+      - name: Compile Python scripts
+        run: python3 -m compileall -q scripts tests
